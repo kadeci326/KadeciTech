@@ -1,0 +1,2107 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061326">
+
+<title>KADECI TECH | Web Solutions</title>
+<meta name="description" content="KadeciTech Web Solutions - Professional websites, e-commerce platforms, business management systems and custom web applications.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #061326;
+    --navy2: #0a1d35;
+    --navy3: #102b49;
+    --blue: #087ee8;
+    --cyan: #20c4ff;
+    --white: #ffffff;
+    --muted: #9aabc0;
+    --light: #f3f7fc;
+    --line: rgba(255,255,255,.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--light);
+    color: var(--navy);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.blue {
+    color: var(--cyan);
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #20c4ff, #087ee8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* PRELOADER */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    background: var(--navy);
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    transition: opacity .5s, visibility .5s;
+}
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    color: white;
+}
+
+.loader-logo {
+    font-size: 35px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.loader-bar {
+    width: 190px;
+    height: 4px;
+    background: #19324f;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: auto;
+}
+
+.loader-bar span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--cyan);
+    animation: load 1.3s ease;
+}
+
+@keyframes load {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    background: rgba(6,19,38,.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: white;
+}
+
+.logo-symbol {
+    height: 43px;
+    width: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow: 0 0 25px rgba(32,196,255,.2);
+}
+
+.logo-name {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo-name span {
+    color: var(--cyan);
+}
+
+.logo-sub {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #9eb7d0;
+    margin-top: 3px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 600;
+    color: #c4d1df;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.nav-cta {
+    padding: 12px 19px;
+    background: var(--blue);
+    border-radius: 7px;
+    color: white !important;
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    border: 0;
+    background: transparent;
+    font-size: 27px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    background:
+        radial-gradient(ellipse at 80% 40%, rgba(8,126,232,.24), transparent 40%),
+        linear-gradient(120deg, #061326, #0a203c);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to right, black, transparent);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 40px;
+    align-items: center;
+    padding: 95px 0;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 23px;
+}
+
+.hero h1 {
+    font-size: clamp(43px, 6vw, 76px);
+    line-height: 1.06;
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: #b5c7db;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 560px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 23px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(110deg, #087ee8, #075db5);
+    box-shadow: 0 8px 25px rgba(8,126,232,.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(8,126,232,.35);
+}
+
+.btn-outline {
+    color: white;
+    background: transparent;
+    border-color: #49617c;
+}
+
+.btn-outline:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.hero-note {
+    margin-top: 35px;
+    color: #7891aa;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* HERO GRAPHIC */
+
+.hero-graphic {
+    min-height: 390px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.orbit {
+    width: 310px;
+    height: 310px;
+    border: 1px solid rgba(32,196,255,.35);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    animation: spin 22s linear infinite;
+}
+
+.orbit::before, .orbit::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(32,196,255,.2);
+    border-radius: 50%;
+}
+
+.orbit::before {
+    inset: 25px;
+}
+
+.orbit::after {
+    inset: -25px;
+}
+
+.orbit-core {
+    width: 170px;
+    height: 170px;
+    border-radius: 35px;
+    background: linear-gradient(140deg, #087ee8, #13c4ed);
+    display: grid;
+    place-items: center;
+    font-size: 77px;
+    font-weight: 900;
+    box-shadow: 0 0 75px rgba(8,126,232,.45);
+    animation: counter 22s linear infinite;
+}
+
+.orbit-dot {
+    position: absolute;
+    top: 25px;
+    left: 38px;
+    width: 15px;
+    height: 15px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 25px var(--cyan);
+}
+
+.tech-label {
+    position: absolute;
+    background: #102d4b;
+    border: 1px solid #285579;
+    color: var(--cyan);
+    padding: 13px 17px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.label-one {
+    top: 35px;
+    right: -10px;
+}
+
+.label-two {
+    bottom: 35px;
+    left: -10px;
+    animation-delay: 1.2s;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes counter {
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-13px); }
+}
+
+/* TRUST STRIP */
+
+.trust-strip {
+    background: white;
+    border-bottom: 1px solid #e4edf5;
+}
+
+.trust-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 27px 0;
+    color: #52667c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.trust-inner span::before {
+    content: "✦ ";
+    color: var(--blue);
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.section-heading small {
+    color: var(--blue);
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-size: clamp(29px, 4vw, 43px);
+    letter-spacing: -1.5px;
+    margin: 17px 0;
+}
+
+.section-heading p {
+    color: #738398;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    padding: 30px 24px;
+    background: white;
+    border: 1px solid #e3ebf3;
+    border-radius: 13px;
+    transition: .35s;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--blue);
+    box-shadow: 0 20px 45px rgba(10,40,75,.09);
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 13px;
+    background: #eaf5ff;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.service-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #77879a;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.service-number {
+    color: #c3d4e5;
+    font-size: 11px;
+    font-weight: 900;
+    margin-top: 25px;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--navy);
+    color: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.2;
+    margin: 17px 0 22px;
+}
+
+.about-text {
+    color: #afc1d4;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.about-list {
+    margin-top: 25px;
+    display: grid;
+    gap: 15px;
+}
+
+.about-list div {
+    font-size: 13px;
+    color: #d0dfed;
+}
+
+.about-list span {
+    color: var(--cyan);
+    margin-right: 10px;
+}
+
+.about-panel {
+    background: #102945;
+    border: 1px solid #234766;
+    border-radius: 16px;
+    padding: 35px;
+}
+
+.about-panel h3 {
+    color: var(--cyan);
+    margin-bottom: 20px;
+}
+
+.about-item {
+    padding: 17px 0;
+    border-bottom: 1px solid #29425c;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #d4e1ee;
+    font-size: 13px;
+}
+
+.about-item:last-child {
+    border: 0;
+}
+
+.about-item span {
+    font-size: 20px;
+}
+
+/* PROCESS */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.process-card {
+    padding: 28px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e4edf5;
+}
+
+.process-card strong {
+    display: block;
+    color: var(--blue);
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.process-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    color: #77879a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+    background: #eaf2fa;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 27px;
+}
+
+.project-card {
+    overflow: hidden;
+    border-radius: 15px;
+    background: white;
+    border: 1px solid #dfe9f3;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 40px rgba(10,40,75,.09);
+}
+
+.project-preview {
+    height: 230px;
+    background:
+        radial-gradient(circle at 80% 30%, #1769aa, transparent 45%),
+        linear-gradient(135deg, #061326, #102f52);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-preview::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(32,196,255,.3);
+    border-radius: 50%;
+}
+
+.project-preview .project-icon {
+    font-size: 47px;
+    z-index: 1;
+}
+
+.project-preview h3 {
+    letter-spacing: 2px;
+    z-index: 1;
+}
+
+.project-info {
+    padding: 28px;
+}
+
+.project-tag {
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--blue);
+    letter-spacing: 2px;
+}
+
+.project-info h3 {
+    margin: 12px 0;
+    font-size: 19px;
+}
+
+.project-info p {
+    font-size: 13px;
+    color: #77879a;
+    line-height: 1.9;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.contact-copy h2 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin: 17px 0;
+}
+
+.contact-copy p {
+    color: #74869b;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.contact-details {
+    margin-top: 30px;
+    display: grid;
+    gap: 18px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.contact-detail span {
+    width: 43px;
+    height: 43px;
+    background: #eaf5ff;
+    color: var(--blue);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.contact-form {
+    padding: 32px;
+    background: #f6f9fd;
+    border: 1px solid #e2ebf4;
+    border-radius: 15px;
+}
+
+.contact-form h3 {
+    margin-bottom: 23px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce6ef;
+    background: white;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: var(--navy);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--blue);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-submit {
+    width: 100%;
+    border: none;
+}
+
+.form-note {
+    color: #8090a1;
+    font-size: 10px;
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+/* FINAL CTA */
+
+.final-cta {
+    padding: 70px 0;
+    background:
+        radial-gradient(circle at 80% 50%, rgba(32,196,255,.18), transparent 40%),
+        linear-gradient(110deg, #071426, #10365b);
+    color: white;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-size: clamp(29px, 4vw, 44px);
+    margin-bottom: 16px;
+}
+
+.final-cta p {
+    color: #b4c8dc;
+    font-size: 14px;
+    margin-bottom: 27px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #030d19;
+    color: #91a7bf;
+    padding: 50px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.footer-about p {
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 17px;
+    max-width: 340px;
+}
+
+.footer-column h4 {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.footer-column a {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 13px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--cyan);
+}
+
+.footer-bottom {
+    border-top: 1px solid #1c3046;
+    padding-top: 23px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 11px;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1500;
+    height: 57px;
+    width: 57px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: #20b96b;
+    font-size: 26px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.2);
+    transition: .3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+/* ADVERTISEMENT PLAYER */
+
+.ad-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: none;
+    background:
+        radial-gradient(circle at 50% 50%, #103e6b, transparent 55%),
+        #030d1c;
+    color: white;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.ad-overlay.active {
+    display: flex;
+}
+
+.ad-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 45px 45px;
+    animation: gridmove 15s linear infinite;
+}
+
+@keyframes gridmove {
+    to { background-position: 45px 45px; }
+}
+
+.ad-scene {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+    width: 90%;
+    padding: 30px;
+    animation: sceneIn .8s ease;
+}
+
+.ad-scene small {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.ad-scene h2 {
+    font-size: clamp(40px, 8vw, 88px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1.08;
+    margin: 30px 0;
+}
+
+.ad-scene p {
+    color: #bdcfe1;
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.8;
+}
+
+.ad-controls {
+    position: absolute;
+    z-index: 4;
+    top: 25px;
+    right: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+.ad-controls button {
+    background: #102d4b;
+    color: white;
+    border: 1px solid #315574;
+    padding: 11px 15px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.ad-bottom {
+    position: absolute;
+    z-index: 3;
+    bottom: 28px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #8faac6;
+}
+
+.ad-progress {
+    height: 4px;
+    background: var(--cyan);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    z-index: 5;
+}
+
+@keyframes sceneIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+    .services-grid,
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .container {
+        width: 90%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        padding: 25px 6%;
+        background: #071426;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 23px;
+        border-top: 1px solid var(--line);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 5px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 75px 0;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-graphic {
+        min-height: 330px;
+    }
+
+    .label-one {
+        right: 0;
+    }
+
+    .label-two {
+        left: 0;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width: 500px) {
+    .services-grid,
+    .process-grid,
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .orbit {
+        width: 240px;
+        height: 240px;
+    }
+
+    .orbit-core {
+        width: 135px;
+        height: 135px;
+        font-size: 60px;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .about-panel,
+    .contact-form {
+        padding: 23px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .ad-controls {
+        top: 15px;
+        right: 15px;
+    }
+
+    .ad-scene h2 {
+        letter-spacing: -1px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+
+<div class="loader" id="loader">
+    <div class="loader-content">
+        <div class="loader-logo">
+            KADECI<span class="blue">TECH</span>
+        </div>
+        <div class="loader-bar"><span></span></div>
+        <p style="margin-top:15px;font-size:10px;letter-spacing:3px;color:#91a7bf">
+            DIGITAL INNOVATION
+        </p>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            <div class="logo-symbol">K</div>
+            <div>
+                <div class="logo-name">KADECI<span>TECH</span></div>
+                <span class="logo-sub">WEB SOLUTIONS</span>
+            </div>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">HOME</a>
+            <a href="#services">SERVICES</a>
+            <a href="#about">ABOUT</a>
+            <a href="#portfolio">PORTFOLIO</a>
+            <a href="#contact">CONTACT</a>
+            <a href="#contact" class="nav-cta">GET STARTED →</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-content">
+
+        <div>
+            <div class="eyebrow">
+                <span class="blue">✦</span> WELCOME TO KADECI TECH
+            </div>
+
+            <h1>
+                WE TURN IDEAS INTO
+                <span class="gradient-text">DIGITAL REALITY.</span>
+            </h1>
+
+            <p class="hero-description">
+                Your vision deserves more than an ordinary website.
+                We create professional websites, smart business systems
+                and innovative digital solutions designed to move your
+                business forward.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    START YOUR PROJECT ↗
+                </a>
+
+                <button class="btn btn-outline" onclick="startAdvert()">
+                    ▶ WATCH OUR ADVERTISEMENT
+                </button>
+            </div>
+
+            <div class="hero-note">
+                DESIGNING • DEVELOPING • INNOVATING
+            </div>
+        </div>
+
+        <div class="hero-graphic">
+
+            <div class="orbit">
+                <div class="orbit-dot"></div>
+                <div class="orbit-core">K</div>
+            </div>
+
+            <div class="tech-label label-one">
+                WEB DEVELOPMENT
+            </div>
+
+            <div class="tech-label label-two">
+                DIGITAL INNOVATION
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- TRUST STRIP -->
+
+<div class="trust-strip">
+    <div class="container trust-inner">
+        <span>MODERN DESIGN</span>
+        <span>SMART SYSTEMS</span>
+        <span>MOBILE FRIENDLY</span>
+        <span>DIGITAL SOLUTIONS</span>
+    </div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <small>OUR SERVICES</small>
+            <h2>Technology Built Around Your Needs.</h2>
+            <p>
+                From a simple business website to a customized
+                management platform, we help transform ideas into
+                useful digital products.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card reveal">
+                <div class="service-icon">🌐</div>
+                <h3>Website Design</h3>
+                <p>
+                    Professional, responsive websites for businesses,
+                    organizations, brands and individuals.
+                </p>
+                <div class="service-number">01 / WEB DESIGN</div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🛒</div>
+                <h3>E-commerce Solutions</h3>
+                <p>
+                    Online shopping platforms that help businesses
+                    display products and receive customer orders.
+                </p>
+                <div class="service-number">02 / E-COMMERCE</div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">💻</div>
+                <h3>Business Management Systems</h3>
+                <p>
+                    Customized systems for managing customers,
+                    sales, payments, inventory and operations.
+                </p>
+                <div class="service-number">03 / BUSINESS SYSTEMS</div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">⚙️</div>
+                <h3>Web Applications</h3>
+                <p>
+                    Interactive web applications designed around
+                    specific business and organizational requirements.
+                </p>
+                <div class="service-number">04 / APPLICATIONS</div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">📊</div>
+                <h3>Database Solutions</h3>
+                <p>
+                    Structured digital data solutions for storing,
+                    organizing and managing business information.
+                </p>
+                <div class="service-number">05 / DATABASES</div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">📱</div>
+                <h3>Digital Business Platforms</h3>
+                <p>
+                    Mobile-friendly digital platforms that make
+                    accessing business services easier.
+                </p>
+                <div class="service-number">06 / DIGITAL PLATFORMS</div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🔧</div>
+                <h3>System Improvements</h3>
+                <p>
+                    Enhancements, maintenance and improvements
+                    for existing websites and web applications.
+                </p>
+                <div class="service-number">07 / SUPPORT</div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🚀</div>
+                <h3>Custom Digital Solutions</h3>
+                <p>
+                    Have a unique idea? Let's explore how technology
+                    can turn your concept into a working solution.
+                </p>
+                <div class="service-number">08 / INNOVATION</div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <div class="container about-grid">
+
+        <div class="reveal">
+
+            <div class="eyebrow">ABOUT KADECI TECH</div>
+
+            <h2>
+                We Believe Every Idea Deserves A
+                <span class="gradient-text">Digital Future.</span>
+            </h2>
+
+            <p class="about-text">
+                KadeciTech Web Solutions focuses on developing
+                modern digital experiences that solve real-world
+                business challenges.
+
+                <br><br>
+
+                We work towards helping entrepreneurs, small
+                businesses, organizations and individuals establish
+                their digital presence through practical technology
+                and creative development.
+            </p>
+
+            <div class="about-list">
+                <div><span>✓</span> Professional digital experiences</div>
+                <div><span>✓</span> Customized technology solutions</div>
+                <div><span>✓</span> Responsive and accessible design</div>
+                <div><span>✓</span> Solutions focused on real needs</div>
+            </div>
+
+        </div>
+
+        <div class="about-panel reveal">
+
+            <h3>THE KADECI TECH APPROACH</h3>
+
+            <div class="about-item">
+                <span>💡</span>
+                <div>
+                    <strong>Understand</strong><br>
+                    <small>We listen to your idea and requirements.</small>
+                </div>
+            </div>
+
+            <div class="about-item">
+                <span>🎨</span>
+                <div>
+                    <strong>Design</strong><br>
+                    <small>We create a solution that fits your vision.</small>
+                </div>
+            </div>
+
+            <div class="about-item">
+                <span>💻</span>
+                <div>
+                    <strong>Develop</strong><br>
+                    <small>We transform the design into a digital product.</small>
+                </div>
+            </div>
+
+            <div class="about-item">
+                <span>🚀</span>
+                <div>
+                    <strong>Deliver</strong><br>
+                    <small>We help bring your solution to life.</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- WORK PROCESS -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <small>HOW WE WORK</small>
+            <h2>From Concept To Creation.</h2>
+            <p>
+                A straightforward approach to turning your
+                digital ideas into practical solutions.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+                <strong>01</strong>
+                <h3>Consultation</h3>
+                <p>Tell us about your business, your idea and what you want to achieve.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <strong>02</strong>
+                <h3>Planning & Design</h3>
+                <p>We plan the features and design a suitable digital experience.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <strong>03</strong>
+                <h3>Development</h3>
+                <p>We build and test your website or customized digital solution.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <strong>04</strong>
+                <h3>Delivery</h3>
+                <p>We present your completed solution and discuss the next steps.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section class="section portfolio" id="portfolio">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <small>OUR PORTFOLIO</small>
+            <h2>Ideas Transformed Into Digital Products.</h2>
+            <p>
+                Explore selected projects developed under
+                the KadeciTech development portfolio.
+            </p>
+        </div>
+
+        <div class="portfolio-grid">
+
+            <div class="project-card reveal">
+
+                <div class="project-preview">
+                    <div class="project-icon">✦</div>
+                    <h3>VINE BEAUTYSUITE</h3>
+                </div>
+
+                <div class="project-info">
+                    <div class="project-tag">BUSINESS MANAGEMENT</div>
+                    <h3>Vine BeautySuite</h3>
+                    <p>
+                        A beauty business management platform
+                        designed for salon, barber and beauty
+                        parlour operations, including appointments,
+                        customers, staff and sales.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="project-card reveal">
+
+                <div class="project-preview">
+                    <div class="project-icon">⌘</div>
+                    <h3>NETBILL</h3>
+                </div>
+
+                <div class="project-info">
+                    <div class="project-tag">ISP MANAGEMENT</div>
+                    <h3>NetBill Management System</h3>
+                    <p>
+                        An internet service provider management
+                        platform designed to organize customer
+                        records, internet packages, payments
+                        and invoices.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+    <div class="container contact-grid">
+
+        <div class="contact-copy reveal">
+
+            <div class="eyebrow">GET IN TOUCH</div>
+
+            <h2>
+                Let's Build Something
+                <span class="gradient-text">Amazing.</span>
+            </h2>
+
+            <p>
+                Have a website idea? Need a business management
+                system? Looking for a digital solution?
+
+                Contact KadeciTech today and let's discuss
+                your next project.
+            </p>
+
+            <div class="contact-details">
+
+                <div class="contact-detail">
+                    <span>☎</span>
+                    <div>
+                        <small>CALL US</small><br>
+                        <strong>0117737574</strong>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span>◉</span>
+                    <div>
+                        <small>WHATSAPP</small><br>
+                        <strong>0117737574</strong>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span>🌍</span>
+                    <div>
+                        <small>OUR FOCUS</small><br>
+                        <strong>Digital solutions for businesses</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <form class="contact-form reveal" id="enquiryForm">
+
+            <h3>Tell Us About Your Project</h3>
+
+            <div class="form-group">
+                <label for="clientName">YOUR NAME</label>
+                <input id="clientName" type="text"
+                    placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="clientPhone">PHONE NUMBER</label>
+                <input id="clientPhone" type="tel"
+                    placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="service">SERVICE REQUIRED</label>
+
+                <select id="service" required>
+                    <option value="">Choose a service</option>
+                    <option>Website Design</option>
+                    <option>E-commerce Development</option>
+                    <option>Business Management System</option>
+                    <option>Web Application</option>
+                    <option>Database Solutions</option>
+                    <option>System Improvements</option>
+                    <option>Custom Digital Solution</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="projectMessage">PROJECT DESCRIPTION</label>
+                <textarea id="projectMessage"
+                    placeholder="Tell us what you would like us to build..."
+                    required></textarea>
+            </div>
+
+            <button class="btn btn-primary form-submit" type="submit">
+                SEND PROJECT ENQUIRY ON WHATSAPP ↗
+            </button>
+
+            <p class="form-note">
+                Your enquiry will be prepared in WhatsApp.
+                You will review and send the message yourself.
+            </p>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FINAL CALL TO ACTION -->
+
+<section class="final-cta">
+
+    <div class="container reveal">
+
+        <div class="eyebrow">YOUR DIGITAL JOURNEY STARTS HERE</div>
+
+        <h2>Don't Just Imagine It. Let's Build It.</h2>
+
+        <p>
+            Take the next step towards your digital future
+            with KadeciTech Web Solutions.
+        </p>
+
+        <a href="#" class="btn btn-primary" id="finalWhatsApp">
+            CONTACT KADECI TECH ↗
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <a href="#home" class="logo">
+                    <div class="logo-symbol">K</div>
+                    <div>
+                        <div class="logo-name">KADECI<span>TECH</span></div>
+                        <span class="logo-sub">WEB SOLUTIONS</span>
+                    </div>
+                </a>
+
+                <p>
+                    Creating digital experiences, modern websites
+                    and practical technology solutions for
+                    businesses and individuals.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>QUICK LINKS</h4>
+                <a href="#home">Home</a>
+                <a href="#services">Our Services</a>
+                <a href="#about">About Us</a>
+                <a href="#portfolio">Our Portfolio</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>CONTACT</h4>
+                <a href="tel:+254117737574">0117737574</a>
+                <a href="#" id="footerWhatsApp">WhatsApp Us</a>
+                <a href="#contact">Project Enquiries</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> KadeciTech Web Solutions. All rights reserved.</span>
+            <span>DESIGNING • DEVELOPING • INNOVATING</span>
+        </div>
+
+    </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+
+<a href="#" class="whatsapp-float" id="floatingWhatsApp"
+   aria-label="Chat with KadeciTech on WhatsApp">
+    ☎
+</a>
+
+<!-- FULL SCREEN ADVERTISEMENT -->
+
+<div class="ad-overlay" id="advert">
+
+    <div class="ad-controls">
+        <button id="pauseBtn" onclick="togglePause()">Ⅱ PAUSE</button>
+        <button onclick="stopAdvert()">✕ CLOSE</button>
+    </div>
+
+    <div class="ad-scene" id="adScene"></div>
+
+    <div class="ad-bottom">
+        KADECI TECH WEB SOLUTIONS
+    </div>
+
+    <div class="ad-progress" id="adProgress"></div>
+
+</div>
+
+
+<script>
+
+// ===========================================
+// KADECI TECH - MAIN CONFIGURATION
+// ===========================================
+
+const CONFIG = {
+    phone: "254117737574",
+    brand: "KadeciTech Web Solutions",
+    message: "Hello KadeciTech! I would like to enquire about your services."
+};
+
+
+// ===========================================
+// CONTACT LINKS
+// ===========================================
+
+function whatsappURL(message) {
+    return "https://wa.me/" + CONFIG.phone +
+        "?text=" + encodeURIComponent(message);
+}
+
+document.getElementById("floatingWhatsApp").href =
+    whatsappURL(CONFIG.message);
+
+document.getElementById("footerWhatsApp").href =
+    whatsappURL(CONFIG.message);
+
+document.getElementById("finalWhatsApp").href =
+    whatsappURL(CONFIG.message);
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// ===========================================
+// PROJECT ENQUIRY FORM
+// ===========================================
+
+document.getElementById("enquiryForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("clientName").value.trim();
+    const phone = document.getElementById("clientPhone").value.trim();
+    const service = document.getElementById("service").value;
+    const description = document.getElementById("projectMessage").value.trim();
+
+    if (!name || !phone || !service || !description) {
+        alert("Please complete all the fields.");
+        return;
+    }
+
+    const message =
+`Hello KadeciTech!
+
+I would like to make a project enquiry.
+
+Name: ${name}
+Phone: ${phone}
+Service Required: ${service}
+
+Project Description:
+${description}
+
+I look forward to hearing from you.`;
+
+    window.open(whatsappURL(message), "_blank");
+
+});
+
+
+// ===========================================
+// MOBILE NAVIGATION
+// ===========================================
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+    navLinks.classList.toggle("open");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("open") ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+    });
+
+});
+
+
+// ===========================================
+// SCROLL REVEAL ANIMATION
+// ===========================================
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+// ===========================================
+// LOADING SCREEN
+// ===========================================
+
+window.addEventListener("load", function() {
+
+    setTimeout(() => {
+        document.getElementById("loader").classList.add("hide");
+    }, 800);
+
+});
+
+
+// ===========================================
+// CINEMATIC ADVERTISEMENT
+// ===========================================
+
+const scenes = [
+
+    {
+        small: "WELCOME TO THE FUTURE",
+        heading: "KADECI TECH.",
+        text: "WEB SOLUTIONS. DIGITAL INNOVATION. TECHNOLOGY."
+    },
+
+    {
+        small: "HAVE A BUSINESS IDEA?",
+        heading: "LET'S MAKE IT DIGITAL.",
+        text: "Your ideas deserve professional digital solutions."
+    },
+
+    {
+        small: "PROFESSIONAL WEBSITE DESIGN",
+        heading: "YOUR BUSINESS DESERVES TO BE SEEN.",
+        text: "Modern, responsive websites designed to create a powerful online presence."
+    },
+
+    {
+        small: "SMART BUSINESS TECHNOLOGY",
+        heading: "WORK SMARTER. GROW BETTER.",
+        text: "Customized business systems that help organize and simplify operations."
+    },
+
+    {
+        small: "ONLINE BUSINESS SOLUTIONS",
+        heading: "TAKE YOUR BUSINESS ONLINE.",
+        text: "E-commerce platforms and digital experiences that connect you with customers."
+    },
+
+    {
+        small: "CREATIVE DEVELOPMENT",
+        heading: "YOUR VISION. OUR DEVELOPMENT.",
+        text: "From concept and design to development and delivery."
+    },
+
+    {
+        small: "LET'S CREATE SOMETHING AMAZING",
+        heading: "YOUR IDEA CAN BECOME REALITY.",
+        text: "Partner with KadeciTech Web Solutions."
+    },
+
+    {
+        small: "CONTACT US TODAY",
+        heading: "LET'S BUILD YOUR DIGITAL FUTURE.",
+        text: "Call or WhatsApp 0117737574. KadeciTech Web Solutions. Designing. Developing. Innovating."
+    }
+
+];
+
+let sceneIndex = 0;
+let sceneTimer = null;
+let progressTimer = null;
+let elapsed = 0;
+let paused = false;
+
+const SCENE_DURATION = 4500;
+const TICK = 100;
+
+function displayScene() {
+
+    const scene = scenes[sceneIndex];
+
+    const element = document.getElementById("adScene");
+
+    element.innerHTML = `
+        <small>${scene.small}</small>
+        <h2>${scene.heading}</h2>
+        <p>${scene.text}</p>
+    `;
+
+    element.style.animation = "none";
+
+    void element.offsetWidth;
+
+    element.style.animation = "sceneIn .8s ease";
+
+}
+
+function startSceneTimers() {
+
+    clearInterval(sceneTimer);
+    clearInterval(progressTimer);
+
+    sceneTimer = setInterval(() => {
+
+        if (paused) return;
+
+        elapsed += TICK;
+
+        document.getElementById("adProgress").style.width =
+            (elapsed / SCENE_DURATION * 100) + "%";
+
+        if (elapsed >= SCENE_DURATION) {
+
+            elapsed = 0;
+            sceneIndex++;
+
+            if (sceneIndex >= scenes.length) {
+                stopAdvert();
+                return;
+            }
+
+            displayScene();
+
+        }
+
+    }, TICK);
+
+}
+
+function startAdvert() {
+
+    stopAdvert();
+
+    sceneIndex = 0;
+    elapsed = 0;
+    paused = false;
+
+    document.getElementById("advert").classList.add("active");
+
+    document.getElementById("pauseBtn").textContent = "Ⅱ PAUSE";
+
+    document.getElementById("adProgress").style.width = "0%";
+
+    displayScene();
+
+    startSceneTimers();
+
+}
+
+function togglePause() {
+
+    paused = !paused;
+
+    document.getElementById("pauseBtn").textContent =
+        paused ? "▶ RESUME" : "Ⅱ PAUSE";
+
+}
+
+function stopAdvert() {
+
+    clearInterval(sceneTimer);
+    clearInterval(progressTimer);
+
+    paused = false;
+    elapsed = 0;
+
+    const overlay = document.getElementById("advert");
+
+    if (overlay) {
+        overlay.classList.remove("active");
+    }
+
+    const progress = document.getElementById("adProgress");
+
+    if (progress) {
+        progress.style.width = "0%";
+    }
+
+}
+
+// Close advert with Escape key
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        stopAdvert();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
